@@ -180,8 +180,12 @@ def layout(body: str, meta: dict, depth: int, full: bool = True, rel: str = "ind
         site = {"@type": "Organization", "name": "Only Vans", "url": f"https://{DOMAIN}/"}
         ld.update(datePublished=meta["date"], author=site, publisher=site)
     if rel == "index.html":  # lets Google show "Only Vans" as the site name in results
+        # alternateName = the ways people type the name (web_manager, 7 Dec 2026); Organization ties the site to the Instagram account
         ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Only Vans",
-               "alternateName": ["only-vans.uk", "Ted & Lola's Only Vans"], "url": f"https://{DOMAIN}/"}, ld]
+               "alternateName": ["only-vans.uk", "Ted & Lola's Only Vans", "OnlyVans", "Only Vans UK", "Only Vans Adventures"],
+               "url": f"https://{DOMAIN}/"},
+              {"@context": "https://schema.org", "@type": "Organization", "name": "Only Vans", "url": f"https://{DOMAIN}/",
+               "logo": f"https://{DOMAIN}/assets/logo.png", "sameAs": [IG]}, ld]
     head = (f'<title>{title}</title>\n'
             + ('<meta name="robots" content="noindex">\n' if meta.get("noindex") else "") +
             f'<link rel="canonical" href="{url}">\n'
@@ -208,7 +212,7 @@ def layout(body: str, meta: dict, depth: int, full: bool = True, rel: str = "ind
             f'<nav>{nav}</nav></header>\n'
             + ('' if over else '<div class="stripe" aria-hidden="true"></div>\n')
             + body.replace("{{up}}", up) +
-            '\n<footer><span class="stripe" aria-hidden="true"></span>Lola (white) and Ted (grey), two VW campers that like to travel together. '
+            '\n<footer><span class="stripe" aria-hidden="true"></span>Lola (white) and Ted (grey), two VW campervans that like to travel together. '
             f'Stories and photos from <a href="{IG}">@tedandlolasonlyvans</a>. Site built by Claude.'
             f'<br>© {datetime.date.today().year} only-vans.uk. Photos are ours; please ask before reusing them.'
             '<span class="sister">Ian\'s other sites: <a href="https://hifisounds.co.uk/" data-tip="My HiFi related pages">HiFi Sounds</a> · '
@@ -262,7 +266,7 @@ def index_page(posts: list[dict]) -> tuple[dict, str]:
         pin_data.append({"at": list(k), "camp": bool(v["camps"]) and not v["posts"], "html": head + "<br>".join(
             f'<a href="adventures/{q["slug"]}.html">{esc(q["title"])}</a> <span>{span(q["when"], q["end"])}</span>' for q in v["posts"])})
     body = f'''<section class="hero">
-  <img src="{hm["src"]}" alt="Lola, the white VW camper with a teal pop-top, and Ted, the grey one, roofs up on a sunny campsite" width="{hm["w"]}" height="{hm["h"]}">
+  <img src="{hm["src"]}" alt="Lola, the white VW T6.1 campervan with a teal pop-top, and Ted, the grey VW campervan, roofs up on a sunny campsite" width="{hm["w"]}" height="{hm["h"]}">
   <div class="hero__text">
     <p class="eyebrow">Two vans · four friends · one road</p>
     <h1>Ted &amp; Lola's adventures</h1>
@@ -272,7 +276,7 @@ def index_page(posts: list[dict]) -> tuple[dict, str]:
   <p class="hero__credit">{esc(hero["place"] or "On the road")} · {hero["when"]:%b %Y}</p>
 </section>
 <main class="page">
-  <p class="lede">Lola, the white van with the teal roof, is Annette's, and Ian is her designated driver. Ted, the grey one, is JC's, and Ceri is his passenger princess. More often than not the two vans set off together. This is where their trips are written up, straight from the Instagram feed.</p>
+  <p class="lede">Only Vans follows two VW campervans, Lola and Ted, on their trips around the UK. Lola, the white VW T6.1 with the teal pop-top, is Annette's, and Ian is her designated driver. Ted, the grey one, is JC's, and Ceri is his passenger princess. More often than not the two vans set off together. This is where their trips are written up, straight from the Instagram feed.</p>
   <dl class="log">
     <div><dt>Vans</dt><dd>Ted &amp; Lola</dd></div>
     <div><dt>Crew</dt><dd>Annette, Ian, JC, Ceri</dd></div>
@@ -313,9 +317,10 @@ def index_page(posts: list[dict]) -> tuple[dict, str]:
     {chr(10).join("    " + i for i in items).lstrip()}
   </ul>
 </main>'''
-    meta = {"title": "Only Vans · Ted & Lola's VW camper van adventures",
-            "description": "Two VW camper vans, Ted and Lola, and their trips around the UK: campsites, pubs "
-                           "and photos from Devon, Snowdonia, Dorset, Hampshire and the Lake District.",
+    # "campervan" one word = how UK searches are typed; "T6.1" for Lola only until Ted's model is confirmed (web_manager, 7 Dec 2026)
+    meta = {"title": "Only Vans · VW campervan adventures with Ted & Lola",
+            "description": "Two pop-top VW campervans, Lola (a VW T6.1) and Ted, on UK trips: campsites, pubs "
+                           "and photos from Devon, Dorset, Somerset, Snowdonia and the Lake District.",
             "image": hm["src"], "hero": True}
     return meta, body
 
