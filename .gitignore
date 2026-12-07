@@ -18,3 +18,5 @@ __pycache__/
 *service-account*.json
 gsc-key*.json
 *.pem
+# unpublished page drafts (text needs Ian's OK before it goes public)
+drafts/
